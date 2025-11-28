@@ -1,0 +1,6 @@
+#django-admin startproject PAW_PROJEKT
+#cd PAW_PROJEKT
+#python manage.py startapp biblioteka
+#python manage.py runserver
+#python manage.py migrate
+#python manage.py createsuperuser

@@ -57,3 +57,25 @@ class Book(models.Model):
 
     def __str__(self):
         return self.title
+    
+from django.db import models
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=50, blank=False)
+    last_name = models.CharField(max_length=50, blank=False)
+
+class Gender(models.Model):
+    STATUS_CHOICES = [
+        ('F', 'Female'),
+        ('M', 'Male'),
+        ('O', 'Other')
+    ]
+    status = models.CharField(max_length=1, choices=STATUS_CHOICES, default='O')
+
+class User(models.Model):
+    name = models.CharField(max_length=100)
+
+class Position(models.Model):
+    title = models.CharField(max_length=50, blank=False, null=False)
+    desc = models.CharField(max_length=100, blank=True)
+
