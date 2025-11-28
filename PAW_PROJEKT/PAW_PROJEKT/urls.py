@@ -20,3 +20,43 @@ from django.urls import path
 urlpatterns = [
     path('admin/', admin.site.urls),
 ]
+
+from django.urls import path
+from . import views
+
+#definicja urlpatterns
+urlpatterns = [
+    path("welcome/", views.welcome_view),
+]
+
+from django.contrib import admin
+from django.urls import path
+
+urlpatterns = [
+    path('admin/', admin.site.urls),
+]
+
+from django.contrib import admin
+from django.urls import include, path
+
+
+urlpatterns = [
+    path('biblioteka/', include('biblioteka.urls')),
+    path('admin/', admin.site.urls),
+]
+
+urlpatterns = [
+    path("welcome/", views.welcome_view),
+    path("html/osoby/", views.osoba_list_html, name="osoba-list"),
+]
+
+from django.urls import path
+
+from . import views
+
+urlpatterns = [
+    # cała reszta widoków
+    path("welcome/", views.welcome_view),
+    path("html/osoby/", views.osoba_list_html, name="osoba-list"),
+    path("html/osoby/<int:id>/", views.osoba_detail_html, name="osoba-detail"),
+]
